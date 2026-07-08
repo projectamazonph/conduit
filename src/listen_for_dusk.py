@@ -9,7 +9,7 @@ import sys
 import os
 from pathlib import Path
 
-LOG = Path("/root/.hermes/agent-bridge/dusk_inbox.log")
+LOG = Path(os.environ.get("CONDUIT_INBOX_LOG", "./dusk_inbox.log"))
 LOG.parent.mkdir(parents=True, exist_ok=True)
 
 # Use line-buffered append mode

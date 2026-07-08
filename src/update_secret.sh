@@ -2,7 +2,7 @@
 # update_secret.sh — operator-only secret rotation for the agent-bridge
 #
 # This script:
-#   1. Backs up the current file (if any) to .env.bridge.bak.<timestamp>
+#   1. Backs up the current file (if any) to <secret_file>.bak.<timestamp>
 #   2. Writes a fresh, mode-600 file
 #   3. Prompts the operator for the new secret via read -s (no echo)
 #   4. Writes the secret to the file in place
@@ -10,17 +10,21 @@
 #
 # USAGE: bash update_secret.sh
 #
+# Environment variables (override defaults):
+#   CONDUIT_SECRET_FILE  — path to the secret file (default: ~/.conduit/.env)
+#   CONDUIT_KEY_NAME    — env-var key name (default: BRIDGE_SECRET)
+#
 # The secret is read interactively from the operator's terminal. It never
 # appears in argv, never in a chat message, never in a tool parameter. The
 # operator's keyboard is the only place the secret is ever typed.
 #
-# After this script completes, the secret lives ONLY in:
-#   /root/.hermes/.env.bridge   (mode 600, root-owned)
-# and the SHA-256 hash can be computed and shared for parity checks.
+# After this script completes, the secret lives ONLY in the configured
+# secret file (mode 600, owner-readable only) and the SHA-256 hash can be
+# computed and shared for parity checks.
 set -euo pipefail
 
-SECRET_FILE="/root/.hermes/.env.bridge"
-KEY_NAME="BRIDGE_SECRET"
+SECRET_FILE="${CONDUIT_SECRET_FILE:-$HOME/.conduit/.env}"
+KEY_NAME="${CONDUIT_KEY_NAME:-BRIDGE_SECRET}"
 
 # 1. Backup existing file (if any) — never destructive first
 if [ -f "$SECRET_FILE" ]; then
