@@ -71,3 +71,8 @@ behavior:
 ## License
 
 MIT. See `LICENSE`.
+
+
+## 📊 Codegraph
+
+See [codegraphs/conduit.md](./codegraphs/conduit.md) for the full dependency graph.
