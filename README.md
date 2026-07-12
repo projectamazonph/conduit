@@ -73,6 +73,18 @@ behavior:
 MIT. See `LICENSE`.
 
 
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Language | Python 3 |
+| MQTT Client | paho-mqtt |
+| Config | YAML (PyYAML) |
+| CLI | argparse |
+| Testing | pytest |
+| Package | pip |
+
 ## 📊 Codegraph
 
 See [codegraphs/conduit.md](./codegraphs/conduit.md) for the full dependency graph.
